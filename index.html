@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mocany</title>
+<meta name="description" content="ギター製作とプラグイン">
+<meta name="theme-color" content="#262B63">
+<link rel="apple-touch-icon" href="mocany-icon-512.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23262B63%22/%3E%3Cg fill=%22%23FFFFFF%22 transform=%22translate(11 11) scale(.78)%22%3E%3Cg transform=%22scale(0.079974) translate(-374.80 -140.05)%22%3E%3Cpath d=%22M1315.0 1000.0 C1314.2 1030.5 1311.7 1045.7 1305.2 1065.6 C1298.8 1085.5 1288.9 1103.0 1276.4 1119.3 C1263.8 1135.6 1248.0 1150.6 1229.9 1163.5 C1211.8 1176.4 1190.7 1187.7 1167.7 1196.6 C1144.8 1205.5 1120.1 1212.5 1092.2 1217.1 C1064.2 1221.7 1030.7 1224.1 1000.0 1224.1 C969.3 1224.1 935.8 1221.7 907.8 1217.1 C879.9 1212.5 855.2 1205.5 832.3 1196.6 C809.3 1187.7 788.2 1176.4 770.1 1163.5 C752.0 1150.6 736.2 1135.6 723.6 1119.3 C711.1 1103.0 701.2 1085.5 694.8 1065.6 C688.3 1045.7 685.8 1030.5 685.0 1000.0 C684.2 969.5 686.7 909.1 690.2 882.3 C693.6 855.4 698.7 851.0 705.9 838.9 C713.0 826.9 721.6 818.1 732.9 810.0 C744.2 802.0 756.6 795.8 773.6 790.8 C790.5 785.7 796.8 782.1 834.5 779.6 C872.2 777.1 944.8 775.9 1000.0 775.9 C1055.2 775.9 1127.8 777.1 1165.5 779.6 C1203.2 782.1 1209.5 785.7 1226.4 790.8 C1243.4 795.8 1255.8 802.0 1267.1 810.0 C1278.4 818.1 1287.0 826.9 1294.1 838.9 C1301.3 851.0 1306.4 855.4 1309.8 882.3 C1313.3 909.1 1315.8 969.5 1315.0 1000.0Z%22/%3E%3Cellipse cx=%22516.0%22 cy=%22781.0%22 rx=%2285.1%22 ry=%22122.1%22 transform=%22rotate(-36.7 516.0 781.0)%22/%3E%3Cellipse cx=%22700.4%22 cy=%22596.6%22 rx=%22108.3%22 ry=%22155.4%22 transform=%22rotate(-20.6 700.4 596.6)%22/%3E%3Cellipse cx=%221000.0%22 cy=%22504.0%22 rx=%22137.7%22 ry=%22197.6%22 transform=%22rotate(0.0 1000.0 504.0)%22/%3E%3Cellipse cx=%221299.6%22 cy=%22596.6%22 rx=%22108.3%22 ry=%22155.4%22 transform=%22rotate(20.6 1299.6 596.6)%22/%3E%3Cellipse cx=%221484.0%22 cy=%22781.0%22 rx=%2285.1%22 ry=%22122.1%22 transform=%22rotate(36.7 1484.0 781.0)%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #262B63;   /* brand colour */
+    --white: #FFFFFF;    /* wordmark, main text */
+    --mist: #C3C7EE;     /* secondary text */
+    --line: #8E96E8;     /* link underline */
+    --ink: #1F2340;      /* text on white (language menu) */
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: var(--indigo);
+    color: var(--white);
+    font-family: "M PLUS Rounded 1c", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  /* ---- language switcher (top left) ---- */
+  .lang {
+    position: relative;
+    align-self: flex-start;
+    margin: 1.25rem 0 0 1.5rem;
+    z-index: 10;
+  }
+  .lang-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 500;
+    color: var(--white);
+    background: transparent;
+    border: 1.5px solid rgba(195, 199, 238, .55);
+    border-radius: 999px;
+    padding: .4rem .85rem .4rem .75rem;
+    cursor: pointer;
+  }
+  .lang-button:hover { border-color: var(--mist); }
+  .lang-button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  .lang-button .globe { width: 1.1rem; height: 1.1rem; color: var(--mist); }
+  .lang-button .chev { width: .7rem; height: .7rem; color: var(--mist); transition: transform .15s; }
+  .lang-button[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  .flag {
+    display: block;
+    width: 1.35rem;
+    height: .9rem;
+    border-radius: 3px;
+    overflow: hidden;
+    flex: none;
+    box-shadow: 0 0 0 1px rgba(31, 35, 64, .18);
+  }
+  .flag svg { display: block; width: 100%; height: 100%; }
+
+  .lang-menu {
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    min-width: 13rem;
+    margin: 0;
+    padding: .4rem;
+    list-style: none;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(10, 12, 40, .35);
+  }
+  .lang-menu[hidden] { display: none; }
+  .lang-menu button {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    width: 100%;
+    font: inherit;
+    font-size: .9375rem;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 9px;
+    padding: .5rem .7rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .lang-menu button:hover,
+  .lang-menu button:focus-visible { background: #ECEDF9; outline: none; }
+  .lang-menu button[aria-current="true"] { font-weight: 800; }
+  .lang-menu .check { margin-left: auto; width: .9rem; height: .9rem; color: var(--indigo); visibility: hidden; }
+  .lang-menu button[aria-current="true"] .check { visibility: visible; }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .mark {
+    display: block;
+    width: clamp(4.5rem, 16vw, 6.5rem);
+    height: auto;
+    margin: 0 0 1.25rem -.2rem;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(4rem, 17vw, 8.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .what {
+    margin: 2rem 0 0;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 3.4vw, 1.4rem);
+    line-height: 1.6;
+  }
+  /* Chinese and Korean use the system's own typefaces */
+  .what:lang(zh-Hans) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+  .what:lang(zh-Hant) { font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; }
+  .what:lang(ko)      { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+
+  .contact { margin: 3.5rem 0 0; }
+  .contact-label { color: var(--mist); }
+  a {
+    color: var(--white);
+    font-weight: 500;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .25em;
+  }
+  a:hover { text-decoration-color: var(--white); }
+  a:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .lang-button .chev { transition: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="lang">
+  <button class="lang-button" id="lang-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+    <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.6-3.9-9.2S9.4 5.4 12 2.8Z"/>
+    </svg>
+    <span class="flag" id="lang-current-flag" aria-hidden="true"></span>
+    <span id="lang-current-name">日本語</span>
+    <svg class="chev" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+  </button>
+  <ul class="lang-menu" id="lang-menu" hidden></ul>
+</nav>
+
+<main>
+  <svg class="mark" viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="mocany">
+    <g transform="scale(0.079974) translate(-374.80 -140.05)"><path d="M1315.0 1000.0 C1314.2 1030.5 1311.7 1045.7 1305.2 1065.6 C1298.8 1085.5 1288.9 1103.0 1276.4 1119.3 C1263.8 1135.6 1248.0 1150.6 1229.9 1163.5 C1211.8 1176.4 1190.7 1187.7 1167.7 1196.6 C1144.8 1205.5 1120.1 1212.5 1092.2 1217.1 C1064.2 1221.7 1030.7 1224.1 1000.0 1224.1 C969.3 1224.1 935.8 1221.7 907.8 1217.1 C879.9 1212.5 855.2 1205.5 832.3 1196.6 C809.3 1187.7 788.2 1176.4 770.1 1163.5 C752.0 1150.6 736.2 1135.6 723.6 1119.3 C711.1 1103.0 701.2 1085.5 694.8 1065.6 C688.3 1045.7 685.8 1030.5 685.0 1000.0 C684.2 969.5 686.7 909.1 690.2 882.3 C693.6 855.4 698.7 851.0 705.9 838.9 C713.0 826.9 721.6 818.1 732.9 810.0 C744.2 802.0 756.6 795.8 773.6 790.8 C790.5 785.7 796.8 782.1 834.5 779.6 C872.2 777.1 944.8 775.9 1000.0 775.9 C1055.2 775.9 1127.8 777.1 1165.5 779.6 C1203.2 782.1 1209.5 785.7 1226.4 790.8 C1243.4 795.8 1255.8 802.0 1267.1 810.0 C1278.4 818.1 1287.0 826.9 1294.1 838.9 C1301.3 851.0 1306.4 855.4 1309.8 882.3 C1313.3 909.1 1315.8 969.5 1315.0 1000.0Z"/><ellipse cx="516.0" cy="781.0" rx="85.1" ry="122.1" transform="rotate(-36.7 516.0 781.0)"/><ellipse cx="700.4" cy="596.6" rx="108.3" ry="155.4" transform="rotate(-20.6 700.4 596.6)"/><ellipse cx="1000.0" cy="504.0" rx="137.7" ry="197.6" transform="rotate(0.0 1000.0 504.0)"/><ellipse cx="1299.6" cy="596.6" rx="108.3" ry="155.4" transform="rotate(20.6 1299.6 596.6)"/><ellipse cx="1484.0" cy="781.0" rx="85.1" ry="122.1" transform="rotate(36.7 1484.0 781.0)"/></g>
+  </svg>
+
+  <h1 lang="en">mocany</h1>
+
+  <p class="what" data-i18n="what">ギター製作とプラグイン</p>
+
+  <p class="contact"><span class="contact-label" data-i18n="mail">メール：</span><a id="mail" href="#" lang="en" hidden></a><noscript><span lang="en">hello [at] mocany [dot] net</span></noscript></p>
+</main>
+
+<script>
+  // ---- flags (drawn as small pictures, so they also show on Windows) ----
+  const FLAG = {
+    jp: '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/>',
+    us: (() => {
+      let s = '<rect width="30" height="20" fill="#fff"/>';
+      for (let i = 0; i < 13; i += 2) s += `<rect y="${(i * 20 / 13).toFixed(2)}" width="30" height="${(20 / 13).toFixed(2)}" fill="#B31942"/>`;
+      s += '<rect width="13" height="10.77" fill="#0A3161"/>';
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) s += `<circle cx="${1.6 + c * 2.45}" cy="${1.5 + r * 2.6}" r=".55" fill="#fff"/>`;
+      return s;
+    })(),
+    cn: '<rect width="30" height="20" fill="#EE1C25"/><path fill="#FFFF00" d="M5 2.2l.82 2.53h2.66L6.33 6.3l.82 2.53L5 7.27 2.85 8.83l.82-2.53L1.52 4.73h2.66Z"/><circle cx="10" cy="2" r=".75" fill="#FFFF00"/><circle cx="12" cy="4" r=".75" fill="#FFFF00"/><circle cx="12" cy="7" r=".75" fill="#FFFF00"/><circle cx="10" cy="9" r=".75" fill="#FFFF00"/>',
+    tw: '<rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="3.1" fill="#fff"/><circle cx="7.5" cy="5" r="2.2" fill="#000095"/><circle cx="7.5" cy="5" r="1.8" fill="#fff"/>',
+    kr: '<rect width="30" height="20" fill="#fff"/><g transform="rotate(-33.7 15 10)"><path d="M10 10a5 5 0 0 1 10 0a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 0-5 0Z" fill="#CD2E3A"/><path d="M20 10a5 5 0 0 1-10 0a2.5 2.5 0 0 1 5 0a2.5 2.5 0 0 0 5 0Z" fill="#0047A0"/></g><g fill="#000"><rect x="4" y="3.2" width="4.4" height=".8" transform="rotate(56 6.2 3.6)"/><rect x="21.6" y="3.2" width="4.4" height=".8" transform="rotate(-56 23.8 3.6)"/><rect x="4" y="16" width="4.4" height=".8" transform="rotate(-56 6.2 16.4)"/><rect x="21.6" y="16" width="4.4" height=".8" transform="rotate(56 23.8 16.4)"/></g>',
+    es: '<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>',
+    fr: '<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/><rect x="20" width="10" height="20" fill="#CE1126"/>',
+    de: '<rect width="30" height="20" fill="#FFCE00"/><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/>',
+    br: '<rect width="30" height="20" fill="#009C3B"/><path d="M15 2.2 27.6 10 15 17.8 2.4 10Z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/><path d="M10.8 9.1c2.9-.6 6-.2 8.4 1.3" stroke="#fff" stroke-width=".7" fill="none"/>'
+  };
+  const flagSvg = key => `<svg viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg">${FLAG[key]}</svg>`;
+
+  // ---- languages: to add one, add an entry here ----
+  const LANGS = [
+    { code: "ja",      name: "日本語",    flag: "jp", what: "ギター製作とプラグイン",              mail: "メール：", label: "言語を選ぶ" },
+    { code: "en",      name: "English",   flag: "us", what: "Guitar building and plugins",         mail: "Email: ", label: "Choose language" },
+    { code: "zh-Hans", name: "简体中文",  flag: "cn", what: "吉他制作与插件",                       mail: "邮箱：", label: "选择语言" },
+    { code: "zh-Hant", name: "繁體中文",  flag: "tw", what: "吉他製作與插件",                       mail: "電子郵件：", label: "選擇語言" },
+    { code: "ko",      name: "한국어",    flag: "kr", what: "기타 제작과 플러그인",                  mail: "이메일: ", label: "언어 선택" },
+    { code: "es",      name: "Español",   flag: "es", what: "Construcción de guitarras y plugins", mail: "Correo: ", label: "Elegir idioma" },
+    { code: "fr",      name: "Français",  flag: "fr", what: "Fabrication de guitares et plugins",  mail: "E-mail : ", label: "Choisir la langue" },
+    { code: "de",      name: "Deutsch",   flag: "de", what: "Gitarrenbau und Plugins",             mail: "E-Mail: ", label: "Sprache wählen" },
+    { code: "pt",      name: "Português", flag: "br", what: "Construção de guitarras e plugins",   mail: "E-mail: ", label: "Escolher idioma" }
+  ];
+  const DEFAULT = "ja";
+  const byCode = Object.fromEntries(LANGS.map(l => [l.code, l]));
+
+  const button = document.getElementById("lang-button");
+  const menu = document.getElementById("lang-menu");
+  const curFlag = document.getElementById("lang-current-flag");
+  const curName = document.getElementById("lang-current-name");
+
+  // build the menu
+  const check = '<svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>';
+  menu.innerHTML = LANGS.map(l =>
+    `<li><button type="button" data-lang="${l.code}" lang="${l.code}"><span class="flag" aria-hidden="true">${flagSvg(l.flag)}</span>${l.name}${check}</button></li>`
+  ).join("");
+  const items = [...menu.querySelectorAll("button")];
+
+  function apply(code) {
+    const l = byCode[code] || byCode[DEFAULT];
+    document.documentElement.lang = l.code;
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = l[el.dataset.i18n]; });
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = l.what;
+    curFlag.innerHTML = flagSvg(l.flag);
+    curName.textContent = l.name;
+    curName.lang = l.code;
+    button.setAttribute("aria-label", `${l.label}: ${l.name}`);
+    items.forEach(b => b.setAttribute("aria-current", b.dataset.lang === l.code ? "true" : "false"));
+    return l.code;
+  }
+
+  function openMenu() {
+    menu.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    (items.find(b => b.getAttribute("aria-current") === "true") || items[0]).focus();
+  }
+  function closeMenu(returnFocus) {
+    menu.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    if (returnFocus) button.focus();
+  }
+
+  button.addEventListener("click", () => (menu.hidden ? openMenu() : closeMenu(false)));
+  items.forEach(b => b.addEventListener("click", () => {
+    const code = apply(b.dataset.lang);
+    try { localStorage.setItem("mocany-lang", code); } catch (e) {}
+    closeMenu(true);
+  }));
+  menu.addEventListener("keydown", e => {
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === "ArrowUp")   { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    if (e.key === "Home")      { e.preventDefault(); items[0].focus(); }
+    if (e.key === "End")       { e.preventDefault(); items[items.length - 1].focus(); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) closeMenu(true); });
+  document.addEventListener("click", e => { if (!menu.hidden && !e.target.closest(".lang")) closeMenu(false); });
+  menu.addEventListener("focusout", e => { if (!e.relatedTarget || !e.relatedTarget.closest(".lang")) closeMenu(false); });
+
+  // ---- email: put together in the browser, so address-collecting bots can't read it from the page ----
+  (() => {
+    const a = document.getElementById("mail");
+    const user = ["hel", "lo"].join("");
+    const domain = ["mocany", "net"].join(".");
+    const addr = user + String.fromCharCode(64) + domain;
+    a.href = "mai" + "lto:" + addr;
+    a.textContent = addr;
+    a.hidden = false;
+  })();
+
+  // ?lang=en in the address picks a language (handy for sharing); otherwise the last choice; otherwise Japanese
+  let saved = null;
+  try { saved = localStorage.getItem("mocany-lang"); } catch (e) {}
+  apply(new URLSearchParams(location.search).get("lang") || saved || DEFAULT);
+</script>
+</body>
+</html>
